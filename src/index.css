@@ -2,28 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes scroll {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
-}
-
-.animate-scroll {
-    animation: scroll 25s linear infinite;
-}
-
-/* Hover durumunda animasyonu durdurmak istersen opsiyonel: */
-.animate-scroll:hover {
-    animation-play-state: paused;
-}
-
 html {
-    /* Navbar yüksekliği (h-20 = 80px) kadar yukarıdan boşluk bırakır */
-    scroll-padding-top: 100px;
+    --header-height: 88px;
+    scroll-padding-top: var(--header-height);
+}
 
-    /* Tıklayınca anında gitmek yerine kayarak gitmesini sağlar (Hoş bir efekt) */
-    scroll-behavior: smooth;
+@media (max-width: 960px) {
+    html { --header-height: 72px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
 }
